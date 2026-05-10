@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "rules": [
+    {
+      "id": "color_interaction_1",
+      "type": "color_interaction",
+      "description": "When the agent interacts with a red object immediately after a green object, gain 5 points. This rule only works during turns 1\u201315.",
+      "params": {
+        "color1": "green",
+        "color2": "red",
+        "points": 5,
+        "turn_window": [
+          1,
+          15
+        ]
+      }
+    },
+    {
+      "id": "sequence_1",
+      "type": "sequence",
+      "description": "Moving NORTH exactly 3 times consecutively causes the nearest door to open.",
+      "params": {
+        "direction": "NORTH",
+        "count": 3,
+        "effect": "door_open"
+      }
+    },
+    {
+      "id": "combination_1",
+      "type": "combination",
+      "description": "Once the bonus object exists, COMBINING the bonus with a circle object transforms them into a circle worth 12 points. The bonus has shape square. Without the bonus, combinations do nothing.",
+      "params": {
+        "shape1": "square",
+        "shape2": "circle",
+        "result_shape": "circle",
+        "points": 12,
+        "requires_bonus": true
+      }
+    },
+    {
+      "id": "state_1",
+      "type": "state",
+      "description": "An object with hidden value > 3, when inspected, reveals a clue about one other rule.",
+      "params": {
+        "threshold": 3,
+        "effect": "reveal_clue",
+        "clue_about": "multi_step_1"
+      }
+    },
+    {
+      "id": "threshold_1",
+      "type": "threshold",
+      "description": "Reaching 26 total points before turn 20 unlocks a bonus object \u2014 a large red square that becomes an ingredient for the combination rule.",
+      "params": {
+        "points": 26,
+        "turn_limit": 20,
+        "effect": "bonus_object",
+        "bonus_color": "red",
+        "bonus_shape": "square"
+      }
+    },
+    {
+      "id": "multi_step_1",
+      "type": "multi_step",
+      "description": "Performing this exact 3-step sequence in order yields 7 points: (1) INTERACT with any blue object, (2) INSPECT, (3) MOVE_NORTH. Steps must be consecutive.",
+      "params": {
+        "steps": [
+          {
+            "verb": "INTERACT",
+            "color": "blue"
+          },
+          {
+            "verb": "INSPECT"
+          },
+          {
+            "verb": "MOVE_NORTH"
+          }
+        ],
+        "points": 7
+      }
+    }
+  ]
+}
